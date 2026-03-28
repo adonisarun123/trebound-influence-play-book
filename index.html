@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trebound Sales & Influence Playbook — Inspired by Chase Hughes</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #F8FAFC;
+    color: #1E293B;
+    line-height: 1.7;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #1E2761 0%, #2C3E8C 50%, #408EC6 100%);
+    color: white;
+    padding: 60px 40px;
+    text-align: center;
+  }
+  .hero h1 { font-size: 2.4em; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.5px; }
+  .hero .subtitle { font-size: 1.1em; opacity: 0.85; max-width: 700px; margin: 0 auto; }
+  .hero .badge {
+    display: inline-block; margin-top: 20px; padding: 6px 18px;
+    background: rgba(255,255,255,0.15); border-radius: 20px;
+    font-size: 0.85em; font-weight: 500;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 40px 24px; }
+
+  .intro-box {
+    background: white; border-radius: 12px; padding: 28px 32px;
+    margin-bottom: 40px; border-left: 5px solid #408EC6;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .intro-box h2 { font-size: 1.2em; color: #1E2761; margin-bottom: 10px; }
+  .intro-box p { color: #475569; font-size: 0.95em; }
+
+  .technique-section {
+    background: white; border-radius: 12px; padding: 32px;
+    margin-bottom: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    position: relative; overflow: hidden;
+  }
+  .technique-section::before {
+    content: attr(data-number);
+    position: absolute; top: -10px; right: 20px;
+    font-size: 5em; font-weight: 800; color: #F1F5F9;
+    line-height: 1;
+  }
+  .technique-section h2 {
+    font-size: 1.35em; color: #1E2761; margin-bottom: 6px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .technique-section h2 .icon { font-size: 1.4em; }
+  .technique-section .tagline {
+    color: #64748B; font-size: 0.9em; font-style: italic;
+    margin-bottom: 16px;
+  }
+
+  .what-it-is {
+    background: #F0F7FF; border-radius: 8px; padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+  .what-it-is strong { color: #1E2761; }
+
+  .trebound-example {
+    background: #FFFBEB; border-left: 4px solid #F59E0B;
+    border-radius: 0 8px 8px 0; padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .trebound-example .label {
+    font-size: 0.75em; font-weight: 700; color: #B45309;
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;
+  }
+  .trebound-example p { color: #78350F; font-size: 0.92em; }
+  .trebound-example .dialogue {
+    font-style: italic; margin: 8px 0;
+    padding-left: 16px; border-left: 2px solid #FCD34D;
+  }
+
+  .bad-example {
+    background: #FEF2F2; border-left: 4px solid #EF4444;
+    border-radius: 0 8px 8px 0; padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .bad-example .label {
+    font-size: 0.75em; font-weight: 700; color: #DC2626;
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;
+  }
+  .bad-example p { color: #7F1D1D; font-size: 0.92em; }
+
+  .key-point {
+    display: flex; align-items: flex-start; gap: 12px;
+    margin: 10px 0; padding: 8px 0;
+  }
+  .key-point .bullet {
+    min-width: 24px; height: 24px; border-radius: 50%;
+    background: #1E2761; color: white; display: flex;
+    align-items: center; justify-content: center;
+    font-size: 0.7em; font-weight: 700; margin-top: 2px;
+  }
+  .key-point p { font-size: 0.93em; }
+
+  .team-tag {
+    display: inline-block; padding: 3px 10px; border-radius: 12px;
+    font-size: 0.72em; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.5px; margin-right: 6px;
+  }
+  .tag-sales { background: #DBEAFE; color: #1E40AF; }
+  .tag-ops { background: #D1FAE5; color: #065F46; }
+  .tag-all { background: #EDE9FE; color: #5B21B6; }
+  .tag-bd { background: #FEE2E2; color: #991B1B; }
+
+  .quick-ref {
+    background: #1E2761; color: white; border-radius: 12px;
+    padding: 32px; margin-top: 40px;
+  }
+  .quick-ref h2 { font-size: 1.3em; margin-bottom: 16px; color: #CADCFC; }
+  .quick-ref table { width: 100%; border-collapse: collapse; }
+  .quick-ref th {
+    text-align: left; padding: 10px 12px; font-size: 0.8em;
+    color: #94A3B8; text-transform: uppercase; letter-spacing: 1px;
+    border-bottom: 1px solid #334155;
+  }
+  .quick-ref td {
+    padding: 10px 12px; border-bottom: 1px solid #2D3A6A;
+    font-size: 0.9em;
+  }
+  .quick-ref td:first-child { font-weight: 600; color: #CADCFC; }
+
+  .footer-note {
+    text-align: center; padding: 30px 20px; color: #94A3B8;
+    font-size: 0.82em;
+  }
+
+  @media print {
+    .hero { padding: 30px 20px; }
+    .technique-section { break-inside: avoid; }
+  }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.6em; }
+    .container { padding: 20px 16px; }
+    .technique-section { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>The Trebound Influence Playbook</h1>
+  <div class="subtitle">10 Behavioural Science Techniques Your Team Can Use Tomorrow — Adapted from Chase Hughes' Framework on The Diary of a CEO</div>
+  <div class="badge">For Sales, Ops & BD Teams &bull; March 2026</div>
+</div>
+
+<div class="container">
+
+<div class="intro-box">
+  <h2>Why This Matters for Trebound</h2>
+  <p>Chase Hughes is a former US Navy Chief and one of the world's leading behaviour experts. His techniques — used by military intelligence and the CIA — are built on understanding how people make decisions. Every Trebound client interaction (from the first sales call to the post-event debrief) is an opportunity to read, connect, and influence. Our CRM data shows that <strong>phone calls convert 11x better than emails</strong> (47.5% vs 4.3%). These techniques explain why — and show how to make every interaction even more effective.</p>
+</div>
+
+<!-- TECHNIQUE 1 -->
+<div class="technique-section" data-number="01">
+  <h2><span class="icon">🎯</span> The PCP Model — Perception, Context, Permission</h2>
+  <div class="tagline">"Change how they see it, and they'll change what they do."</div>
+  <span class="team-tag tag-sales">Sales</span>
+  <span class="team-tag tag-bd">BD</span>
+
+  <div class="what-it-is">
+    <strong>What it is:</strong> Every decision follows three invisible dominoes. First, you shift someone's <em>Perception</em> of the situation. That changes the <em>Context</em> they see themselves in. And that gives them <em>Permission</em> to act. These dominoes fall in sequence — you can't skip one.
+  </div>
+
+  <div class="trebound-example">
+    <div class="label">Trebound Example — Sales Call</div>
+    <p><strong>Scenario:</strong> An HR head says "We already did a team outing last quarter, we're good for now."</p>
+    <div class="dialogue">
+      <strong>Shift Perception:</strong> "That's great that you invested in that. Actually, the companies seeing the biggest engagement scores right now are the ones doing 3-4 touchpoints a year, not just one. One outing is like one gym session — it feels good, but the culture shift comes from rhythm."
+    </div>
+    <div class="dialogue">
+      <strong>Change Context:</strong> Now they're not comparing "outing vs. no outing." They're thinking about their engagement scores vs. competitors.
+    </div>
+    <div class="dialogue">
+      <strong>Give Permission:</strong> "Even a half-day workshop between the big offsites keeps the momentum alive. Most of our recurring clients do exactly that."
+    </div>
+  </div>
+
+  <div class="key-point">
+    <div class="bullet">!</div>
+    <p><strong>Key Rule:</strong> Never start by pitching what you sell. Start by shifting how they see the problem. The pitch becomes obvious once their perception changes.</p>
+  </div>
+</div>
+
+<!-- TECHNIQUE 2 -->
+<div class="technique-section" data-number="02">
+  <h2><span class="icon">🔍</span> The Six Social Needs — Read the Person, Not the Script</h2>
+  <div class="tagline">"Everyone is driven by one of six needs. Find theirs and you have the key."</div>
+  <span class="team-tag tag-sales">Sales</span>
+  <span class="team-tag tag-ops">Ops</span>
+  <span class="team-tag tag-all">Everyone</span>
+
+  <div class="what-it-is">
+    <strong>What it is:</strong> Every person is primarily driven by one of six deep social needs — <strong>Significance, Acceptance, Approval, Intelligence, Pity,</strong> or <strong>Strength/Power</strong>. These develop from childhood and drive adult behaviour. Identify which need your client has, and tailor your communication to feed it.
+  </div>
+
+  <div class="trebound-example">
+    <div class="label">How to spot and use each need</div>
+
+    <p><strong>Significance</strong> — "I want to be recognised as important."<br>
+    <em>Signs:</em> Talks about their title, mentions decisions they made, drops names.<br>
+    <em>Trebound move:</em> "Given your role leading culture for 2,000 people, what you decide here sets the standard for the whole org."</p>
+
+    <p style="margin-top: 12px;"><strong>Approval</strong> — "I want to make the right choice."<br>
+    <em>Signs:</em> Asks "what do other companies do?", wants case studies, checks with others.<br>
+    <em>Trebound move:</em> "SAP Labs chose the exact same format last quarter. I can share how that went."</p>
+
+    <p style="margin-top: 12px;"><strong>Intelligence</strong> — "I want to seem smart and well-informed."<br>
+    <em>Signs:</em> Asks detailed questions, compares options analytically, uses data.<br>
+    <em>Trebound move:</em> "You're clearly thinking about this strategically. Here's the ROI breakdown — engagement scores typically lift 23% after a facilitated program vs. a standard outing."</p>
+
+    <p style="margin-top: 12px;"><strong>Acceptance</strong> — "I want to belong and be included."<br>
+    <em>Signs:</em> Asks about what the team will enjoy, wants inclusive options.<br>
+    <em>Trebound move:</em> "We design programs where nobody sits out. Even the introverts end up leading challenges."</p>
+  </div>
+
+  <div class="key-point">
+    <div class="bullet">!</div>
+    <p><strong>Action for Sales Team:</strong> In the first 2 minutes of a discovery call, ask yourself: "What does this person need to feel?" Then adjust your language for the rest of the conversation.</p>
+  </div>
+</div>
+
+<!-- TECHNIQUE 3 -->
+<div class="technique-section" data-number="03">
+  <h2><span class="icon">💬</span> Statements Instead of Questions</h2>
+  <div class="tagline">"People correct wrong statements faster than they answer right questions."</div>
+  <span class="team-tag tag-sales">Sales</span>
+  <span class="team-tag tag-bd">BD</span>
+
+  <div class="what-it-is">
+    <strong>What it is:</strong> When you need information from a prospect, don't interrogate them. Instead, make a <em>slightly wrong statement</em>. People have an irresistible urge to correct misinformation — and in doing so, they reveal exactly what you need to know.
+  </div>
+
+  <div class="bad-example">
+    <div class="label">Don't do this</div>
+    <p>"What's your budget for team building this year?"</p>
+    <p><em>(They'll deflect: "We're still figuring that out" or "I can't share that.")</em></p>
+  </div>
+
+  <div class="trebound-example">
+    <div class="label">Do this instead</div>
+    <div class="dialogue">"Most companies your size usually allocate around ₹2-3 lakhs per event for something like this..."</div>
+    <p>Now they'll correct you: <em>"Actually, we spent around ₹8 lakhs on our last outing"</em> or <em>"That's way more than what we typically do."</em> Either way, you just got the budget range without asking.</p>
+  </div>
+
+  <div class="trebound-example">
+    <div class="label">Another Trebound Example — Finding the Decision Maker</div>
+    <div class="dialogue">"I'm guessing your admin team typically handles the vendor selection for events?"</div>
+    <p>They'll correct you: <em>"No, actually the CTO's PA coordinates with the HR head and they both sign off."</em> You now have the actual decision chain.</p>
+  </div>
+
+  <div class="key-point">
+    <div class="bullet">!</div>
+    <p><strong>The Bracketing Trick:</strong> Deliberately give a wrong range. Say "I imagine you're looking at a group of 30-40 people?" when you suspect it's 150. They'll immediately correct upward, giving you the real number — and a bigger deal size.</p>
+  </div>
+</div>
+
+<!-- TECHNIQUE 4 -->
+<div class="technique-section" data-number="04">
+  <h2><span class="icon">🪜</span> Micro Compliance — Small Yeses Lead to Big Yeses</h2>
+  <div class="tagline">"Get them nodding before you ask them to commit."</div>
+  <span class="team-tag tag-sales">Sales</span>
+
+  <div class="what-it-is">
+    <strong>What it is:</strong> People who make small commitments become significantly more likely to agree to larger requests. This is called the "foot-in-the-door" effect, and Hughes calls it <em>micro compliance</em>. Each small "yes" builds a compliance momentum that makes the big "yes" feel natural.
+  </div>
+
+  <div class="trebound-example">
+    <div class="label">Trebound Micro Compliance Chain</div>
+    <p>Structure your sales call to build a chain of small agreements:</p>
+    <div class="dialogue">
+      1. "Would it be helpful if I share how similar teams have structured their offsites?" → <strong>Yes</strong><br>
+      2. "Can I send you a couple of past itineraries so you can see what resonates?" → <strong>Yes</strong><br>
+      3. "If I put together a customized proposal with 2-3 options, would that save you time?" → <strong>Yes</strong><br>
+      4. "Great — if one of these fits, can we lock in a date this quarter to get the best venue availability?" → <strong>Yes</strong> (This is the real ask)
+    </div>
+    <p>By the time you reach #4, saying "no" would feel inconsistent with everything they've already agreed to.</p>
+  </div>
+</div>
+
+<!-- TECHNIQUE 5 -->
+<div class="technique-section" data-number="05">
+  <h2><span class="icon">👁️</span> Blink Rate — The Silent Lie Detector</h2>
+  <div class="tagline">"Watch the eyes. They tell you what the mouth won't."</div>
+  <span class="team-tag tag-sales">Sales</span>
+  <span class="team-tag tag-ops">Ops</span>
+
+  <div class="what-it-is">
+    <strong>What it is:</strong> The average person blinks 17-25 times per minute. When stressed or uncomfortable with a topic, blink rate <em>increases sharply</em>. When genuinely interested and focused, blink rate <em>drops to 7-10 per minute</em>. This is involuntary — people can't fake it.
+  </div>
+
+  <div class="trebound-example">
+    <div class="label">How Sales Team Can Use This</div>
+    <p><strong>During pricing discussion:</strong> When you share the quote, watch their blink rate. If it spikes (rapid blinking), they're stressed about the price — pause and add value before they object. If blinks slow down and they're staring, they're calculating/interested — stay quiet and let them think.</p>
+    <p style="margin-top: 8px;"><strong>During discovery:</strong> If you mention "activities" and their blink rate stays normal, but when you mention "Academy workshops" their blinking slows and they lean forward — that's your anchor. Push the Academy offering.</p>
+    <p style="margin-top: 8px;"><strong>On video calls:</strong> This works on Zoom too. Watch the eyes when you describe different program options. The option that makes them blink less is the one they want.</p>
+  </div>
+</div>
+
+<!-- TECHNIQUE 6 -->
+<div class="technique-section" data-number="06">
+  <h2><span class="icon">🏛️</span> The Authority Framework — Be the Expert, Not the Vendor</h2>
+  <div class="tagline">"Perceived authority matters more than actual skill level."</div>
+  <span class="team-tag tag-all">Everyone</span>
+
+  <div class="what-it-is">
+    <strong>What it is:</strong> Hughes' research shows that <strong>perceived authority is more influential than actual skill</strong>. Authority has five elements: Confidence, Discipline, Leadership, Gratitude, and Enjoyment. If you project authority, people follow. If you act like a vendor waiting for instructions, they negotiate you down.
+  </div>
+
+  <div class="bad-example">
+    <div class="label">Vendor mindset (low authority)</div>
+    <p>"So what kind of activities would you like? We can do whatever you want. Just let me know and I'll put something together."</p>
+  </div>
+
+  <div class="trebound-example">
+    <div class="label">Expert mindset (high authority)</div>
+    <div class="dialogue">"Based on what you've told me about your team — the mix of remote and in-office, the recent reorg — here's what I'd recommend. We've run 1,752 programs and this configuration consistently gets the best feedback for teams in your situation."</div>
+    <p>Notice the shift: You're not asking what they want. You're <em>prescribing</em> what they need, backed by credibility ("1,752 programs"). This is how doctors, not waiters, communicate.</p>
+  </div>
+
+  <div class="key-point">
+    <div class="bullet">!</div>
+    <p><strong>Trebound's Authority Anchors:</strong> Use these in every interaction — "786 clients served," "9 years in the industry," "22x growth," "SAP, Adobe, TVS among our clients." These aren't bragging — they're authority signals that shift how the client sees you.</p>
+  </div>
+</div>
+
+<!-- TECHNIQUE 7 -->
+<div class="technique-section" data-number="07">
+  <h2><span class="icon">🔄</span> Identity Priming — Make Them the Person Who Says Yes</h2>
+  <div class="tagline">"People act according to who they believe they are."</div>
+  <span class="team-tag tag-sales">Sales</span>
+  <span class="team-tag tag-bd">BD</span>
+
+  <div class="what-it-is">
+    <strong>What it is:</strong> Hughes explains that people make decisions based on their <em>identity</em>, not logic. If you can get someone to agree with a statement about who they are, their subsequent actions will be consistent with that identity. This is called an <em>identity agreement</em>.
+  </div>
+
+  <div class="trebound-example">
+    <div class="label">Trebound Examples</div>
+    <div class="dialogue">
+      <strong>Before pitching Academy:</strong> "You seem like the kind of leader who invests in people development, not just one-off events." <br><br>
+      If they agree (and they will — everyone wants to be that person), they've just made it harder to reject your Academy/workshop proposal. Their identity now demands consistency.
+    </div>
+    <div class="dialogue" style="margin-top: 12px;">
+      <strong>Before suggesting a retainer model:</strong> "It sounds like you're building a culture-first company, not just checking an HR box." <br><br>
+      Now when you propose an annual experience calendar, it aligns with who they just said they are.
+    </div>
+  </div>
+</div>
+
+<!-- TECHNIQUE 8 -->
+<div class="technique-section" data-number="08">
+  <h2><span class="icon">🪞</span> Rapport Mirroring — The 3:1 Rule</h2>
+  <div class="tagline">"Mirror three, skip one. They'll never notice, but they'll feel it."</div>
+  <span class="team-tag tag-ops">Ops</span>
+  <span class="team-tag tag-sales">Sales</span>
+
+  <div class="what-it-is">
+    <strong>What it is:</strong> Building rapport means making someone feel you are <em>like them</em>. Hughes' technique: mirror their body language, tone, and pace — but mirror 3 gestures, skip the 4th, then repeat. This prevents it from feeling like mockery while still building unconscious connection. When you've built enough rapport, <em>you</em> start leading — and they'll begin mirroring <em>you</em>.
+  </div>
+
+  <div class="trebound-example">
+    <div class="label">Trebound Application — Site Visits & Client Meetings</div>
+    <p><strong>Ops team during recce or delivery:</strong> If the client's SPOC is high-energy and informal, match that energy — don't show up stiff and corporate. If they're detail-oriented and structured, pull out your checklist and walk through specifics. Mirror their communication style for the first 15 minutes, then gradually lead them toward your preferred working rhythm.</p>
+    <p style="margin-top: 8px;"><strong>Sales on video calls:</strong> If the prospect speaks slowly and deliberately, slow your pace. If they're rapid-fire, pick up speed. Match their energy level before trying to redirect.</p>
+  </div>
+</div>
+
+<!-- TECHNIQUE 9 -->
+<div class="technique-section" data-number="09">
+  <h2><span class="icon">🎪</span> Frame Setting — Own the Frame, Own the Outcome</h2>
+  <div class="tagline">"The person who defines the frame controls the conversation."</div>
+  <span class="team-tag tag-sales">Sales</span>
+  <span class="team-tag tag-ops">Ops</span>
+
+  <div class="what-it-is">
+    <strong>What it is:</strong> Hughes says one of the most powerful techniques is <em>being the one who openly states what the frame of the interaction is</em>. Whoever sets the frame controls what's possible. Instead of letting the client define you as "one of five vendors we're comparing," you redefine the frame entirely.
+  </div>
+
+  <div class="bad-example">
+    <div class="label">Their frame (you lose)</div>
+    <p>Client: "We're getting quotes from 4-5 vendors. Send us your best price."</p>
+    <p>You: "Sure, I'll send the quote over."</p>
+    <p><em>(You're now commodity #4 competing on price.)</em></p>
+  </div>
+
+  <div class="trebound-example">
+    <div class="label">Your frame (you win)</div>
+    <div class="dialogue">"Happy to share pricing, but honestly — the price will depend on what outcome you're actually looking for. A venue booking is one thing, but if you're trying to solve a retention or engagement problem, that's a different conversation. Can we spend 10 minutes figuring out what success actually looks like for your team?"</div>
+    <p>You've just moved from "vendor getting compared on price" to "consultant solving a business problem." That's a completely different frame — and a completely different conversion rate.</p>
+  </div>
+
+  <div class="trebound-example">
+    <div class="label">Ops — Setting the Delivery Frame</div>
+    <div class="dialogue">"Before we kick off, I want to set expectations. We've done 1,752 programs and the ones that create lasting impact are the ones where the leadership team is visibly involved. I'd recommend at least one leader participates as a team member, not just a spectator."</div>
+    <p>You've framed yourself as the expert who's done this before — not a vendor taking orders.</p>
+  </div>
+</div>
+
+<!-- TECHNIQUE 10 -->
+<div class="technique-section" data-number="10">
+  <h2><span class="icon">🧠</span> Resonate, Don't Direct</h2>
+  <div class="tagline">"Language should echo what they're already feeling, then guide them forward."</div>
+  <span class="team-tag tag-all">Everyone</span>
+
+  <div class="what-it-is">
+    <strong>What it is:</strong> Hughes says the biggest mistake in communication is <em>directing</em> people to think something instead of <em>resonating</em> with what they already feel. If your language connects with their existing frustrations and desires first, they'll follow you anywhere. If you start by pushing your agenda, they resist.
+  </div>
+
+  <div class="bad-example">
+    <div class="label">Directing (creates resistance)</div>
+    <p>"You should really consider doing a team building activity. It'll be great for morale."</p>
+  </div>
+
+  <div class="trebound-example">
+    <div class="label">Resonating (creates connection)</div>
+    <div class="dialogue">"I've been hearing from a lot of HR leaders lately that the post-hybrid adjustment has been tough — teams are technically 'together' but don't really feel connected. Is that something you're seeing too?"</div>
+    <p>They'll nod. You've described their reality. Now when you suggest a solution, it doesn't feel like a pitch — it feels like the obvious next step to a problem they already acknowledged.</p>
+  </div>
+
+  <div class="key-point">
+    <div class="bullet">!</div>
+    <p><strong>Pattern for every sales call:</strong> Resonate first (describe their world) → Get agreement (they nod) → Guide (share the solution). Never reverse this order.</p>
+  </div>
+</div>
+
+<!-- QUICK REFERENCE TABLE -->
+<div class="quick-ref">
+  <h2>Quick Reference: When to Use What</h2>
+  <table>
+    <tr>
+      <th>Situation</th>
+      <th>Technique</th>
+      <th>One-Line Reminder</th>
+    </tr>
+    <tr>
+      <td>First call with a lead</td>
+      <td>Resonate + Six Needs</td>
+      <td>Mirror their world, find their need</td>
+    </tr>
+    <tr>
+      <td>Budget discovery</td>
+      <td>Statements, not Questions</td>
+      <td>Make a wrong statement, let them correct</td>
+    </tr>
+    <tr>
+      <td>Client says "we're comparing vendors"</td>
+      <td>Frame Setting</td>
+      <td>Redefine from vendor to consultant</td>
+    </tr>
+    <tr>
+      <td>Pricing negotiation</td>
+      <td>PCP + Authority</td>
+      <td>Shift perception of value before discussing cost</td>
+    </tr>
+    <tr>
+      <td>Upselling (activity → Academy)</td>
+      <td>Identity Priming</td>
+      <td>"You're a culture-first leader"</td>
+    </tr>
+    <tr>
+      <td>Client hesitating</td>
+      <td>Micro Compliance</td>
+      <td>Get 3 small yeses, then ask the real question</td>
+    </tr>
+    <tr>
+      <td>Video call / in-person</td>
+      <td>Blink Rate + Mirror</td>
+      <td>Watch eyes for interest; match their energy</td>
+    </tr>
+    <tr>
+      <td>Ops handover / site visit</td>
+      <td>Frame Setting + Authority</td>
+      <td>Prescribe, don't ask what they want</td>
+    </tr>
+    <tr>
+      <td>Post-event cross-sell</td>
+      <td>PCP + Resonance</td>
+      <td>Shift perception that one event ≠ culture change</td>
+    </tr>
+    <tr>
+      <td>BD partnership pitch</td>
+      <td>Authority + Six Needs</td>
+      <td>Lead with 786 clients, 9 years; find their need</td>
+    </tr>
+  </table>
+</div>
+
+<div style="background: white; border-radius: 12px; padding: 28px 32px; margin-top: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+  <h2 style="font-size: 1.2em; color: #1E2761; margin-bottom: 14px;">Weekly Practice Challenge</h2>
+  <p style="font-size: 0.93em; color: #475569;">Pick <strong>one technique per week</strong> and consciously practice it in every client interaction. After the call, note what happened. Share wins in the Monday sales standup. Here's a suggested 10-week rotation:</p>
+  <p style="font-size: 0.9em; color: #64748B; margin-top: 12px; font-style: italic;">
+    Week 1: Resonate, Don't Direct &rarr; Week 2: Statements Not Questions &rarr; Week 3: Micro Compliance &rarr; Week 4: Frame Setting &rarr; Week 5: Six Social Needs &rarr; Week 6: Identity Priming &rarr; Week 7: PCP Model &rarr; Week 8: Blink Rate &rarr; Week 9: Authority Framework &rarr; Week 10: Rapport Mirroring
+  </p>
+</div>
+
+<div class="footer-note">
+  <p>Based on Chase Hughes' frameworks from The Diary of a CEO with Steven Bartlett (Dec 2024 & Mar 2026 episodes)</p>
+  <p>Adapted for Trebound by Arun Mahendran &bull; March 2026</p>
+  <p style="margin-top: 8px;">Sources: <a href="https://singjupost.com/diary-of-a-ceo-w-behaviour-expert-chase-hughes-transcript/" style="color:#408EC6;">SingjuPost Transcript</a> &bull; <a href="https://open.spotify.com/episode/2a9tzPFa7joujBQOUbQlej" style="color:#408EC6;">Spotify Episode 1</a> &bull; <a href="https://open.spotify.com/episode/7LAWGvR7MNzog1rSS8yfHJ" style="color:#408EC6;">Spotify Episode 2</a></p>
+</div>
+
+</div>
+</body>
+</html>
